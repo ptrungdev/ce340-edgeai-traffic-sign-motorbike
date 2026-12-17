@@ -1,0 +1,9 @@
+# Keep submitted text bytes and SHA256SUMS reproducible across operating systems.
+* text=auto eol=lf
+*.pdf -text
+*.docx -text
+*.pptx -text
+*.png -text
+*.jpg -text
+*.jpeg -text
+*.bin -text

@@ -28,12 +28,12 @@ Clean có **208 ảnh val / 149 ảnh test**, tương ứng **188 / 152 bbox**. 
 
 | Kịch bản | Full test mAP50 (327 ảnh) | Full cùng lớp sạch | Clean test mAP50 (149 ảnh) | Clean P | Clean R |
 |---|---:|---:|---:|---:|---:|
-| rain | 45.68% | 62.00% | 66.23% | 80.47% | 47.36% |
+| rain (RGB, chạy lại 17/12) | 47.28% | 64.71% | 67.03% | 79.15% | 51.77% |
 | motion_blur | 36.54% | 46.61% | 37.95% | 62.28% | 25.40% |
 | occlusion | 43.54% | 62.59% | 55.26% | 90.00% | 34.38% |
 | night | 57.13% | 75.22% | 71.37% | 95.84% | 60.75% |
 
-Ảnh thời tiết **tạo mới trong RAM từ đúng 327 ảnh test Dataset v3**, seed 42, dùng `02_augmentation/augment_weather.py`; không sửa dataset gốc, không tải ảnh mới và không train bằng test. Không dùng lại bộ weather v2 vì chỉ 275/327 ảnh nguồn khớp split v3. Không nén JPEG lại nên đây là stress test in-memory, không so trực tiếp với benchmark weather JPEG cũ. Bbox đánh giá giữ nguyên; chỉ clamp sai số biên ≤1e-6 và inset 1e-7 khi gọi Albumentations. Mức che mỗi bbox được validator kiểm tra. Ảnh tổng hợp từ test không phải quan sát thời tiết/camera độc lập. *(Lưu ý kỹ thuật hậu review PR #30: lần chạy commit ngày 11/12 truyền thẳng mảng OpenCV BGR vào `WeatherAugmenter` trước khi vá chuyển `BGR→RGB→BGR` trong `evaluate_clean_weather.py`; `motion_blur`/`occlusion`/`night` đối xứng kênh màu nhưng kịch bản `rain` bị đổi màu giọt `A.Spatter(mode="rain")` sang tông xanh lơ thay vì vàng nhạt. Ngoài ra `rain` clean `66,23%` > full cùng 6 lớp `62,00%` do 5/6 lớp thuộc ảnh `roboflow_vn` dễ hơn dù lớp `4` sập còn `4,45%`.)*
+Ảnh thời tiết **tạo mới trong RAM từ đúng 327 ảnh test Dataset v3**, seed 42, dùng `02_augmentation/augment_weather.py`; không sửa dataset gốc, không tải ảnh mới và không train bằng test. Không dùng lại bộ weather v2 vì chỉ 275/327 ảnh nguồn khớp split v3. Không nén JPEG lại nên đây là stress test in-memory, không so trực tiếp với benchmark weather JPEG cũ. Bbox đánh giá giữ nguyên; chỉ clamp sai số biên ≤1e-6 và inset 1e-7 khi gọi Albumentations. Mức che mỗi bbox được validator kiểm tra. Ảnh tổng hợp từ test không phải quan sát thời tiết/camera độc lập. **Cập nhật 17/12:** đã chạy lại riêng rain với BGR→RGB→BGR; full mAP50 47,28%, full cùng 6 lớp 64,71%, clean 67,03%. Giữ epoch 17/conf 0,531. Kết quả cũ 45,68% được giữ riêng trong `../final_review_20261217/rain_before_rgb_fix.json` để truy vết.
 
 ## Truy vết và giới hạn
 

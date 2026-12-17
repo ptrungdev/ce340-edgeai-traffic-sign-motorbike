@@ -1,5 +1,7 @@
 # 06_reports_slides - Báo cáo tuần, tài liệu tình huống và slide nghiệm thu
 
+- **Rà soát AI 17/12:** [biên bản đối chiếu artefact](../03_models_benchmark/comparison/final_review_20261217/README.md), [lời trình bày slide 10 và Q&A của Trung](ghi_chu_van_dap_mo_hinh.md). Rain đã chạy lại đúng RGB, full mAP50 **47,28%** / clean **67,03%**; báo cáo Word, slide/PDF, biểu đồ và bản nộp đã cập nhật. Kiểm tra bằng `python 06_reports_slides/verify_final_ai_review.py`.
+
 - Phụ trách chính: Trần Hoàng Hôn (`[H3]`) và cả nhóm
 - Danh sách tài liệu (Tuần 4 - Tuần 9):
   - [`Báo cáo Tuần 4 CE340.docx`](./B%C3%A1o%20c%C3%A1o%20Tu%E1%BA%A7n%204%20CE340.docx): Báo cáo tiến độ Tuần 4 theo mẫu Khoa KTMT

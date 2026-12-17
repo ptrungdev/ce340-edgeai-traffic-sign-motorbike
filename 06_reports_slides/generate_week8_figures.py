@@ -231,7 +231,7 @@ def plot_yolo_weather(data: dict[tuple[str, str, str], dict[str, float]], out_pa
     scenarios = [
         ("yolo", "Clean\n(ảnh gốc test v3)"),
         ("yolo_night", "Night\n(ban đêm)"),
-        ("yolo_rain", "Rain*\n(mưa)"),
+        ("yolo_rain", "Rain\n(mưa)"),
         ("yolo_occlusion", "Occlusion\n(che khuất)"),
         ("yolo_motion_blur", "Motion blur\n(mờ chuyển động)"),
     ]
@@ -312,7 +312,7 @@ def plot_yolo_weather(data: dict[tuple[str, str, str], dict[str, float]], out_pa
     fig.text(
         0.5,
         0.015,
-        "Ngưỡng conf = 0,531 đóng băng từ val; thời tiết tổng hợp in-memory (seed 42). Test sạch chỉ gồm 6/10 lớp nên 83,1% không chứng minh đạt ≥ 75% đủ 10 lớp. *Rain 11/12 chạy trước bản vá BGR→RGB.",
+        "Ngưỡng conf = 0,531 từ val; thời tiết in-memory (seed 42). Rain đã chạy lại đúng RGB ngày 17/12. Test sạch chỉ có 6/10 lớp; 83,1% không chứng minh đạt ≥75% đủ 10 lớp.",
         ha="center",
         fontsize=8.0,
         style="italic",

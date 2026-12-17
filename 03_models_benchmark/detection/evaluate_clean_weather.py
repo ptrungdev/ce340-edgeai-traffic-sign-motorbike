@@ -214,7 +214,7 @@ def evaluate_yolo(repo, data, cached, out):
     return result
 
 
-def evaluate_weather(repo, data, checkpoint, out):
+def evaluate_weather(repo, data, checkpoint, out, scenarios=('rain', 'motion_blur', 'occlusion', 'night')):
     import torch
     import cv2
     from ultralytics import YOLO
@@ -228,7 +228,7 @@ def evaluate_weather(repo, data, checkpoint, out):
     _require(list(model.names.values()) == EXPECTED_NAMES, 'Checkpoint class order mismatch')
     keep_groups = {Path(r['path']).name: r['scene_group'] for r in clean_rows(repo, 'test', 'image')}
     result = {}
-    for scenario in ('rain', 'motion_blur', 'occlusion', 'night'):
+    for scenario in scenarios:
         # v2 and v3 have different split membership. Generate fresh v3 weather
         # in memory instead of silently evaluating only their intersection.
         records = [(p.name, p, read_yolo_annotation(p, 10)) for p in sorted((data / 'images/test').glob('*'))]
@@ -281,6 +281,9 @@ def main():
     p.add_argument('--assets-root', type=Path, default=Path.cwd())
     p.add_argument('--output', type=Path, default=Path('runs/issue25_clean_weather'))
     p.add_argument('--skip-weather', action='store_true')
+    p.add_argument('--weather-scenarios', nargs='+', choices=('rain', 'motion_blur', 'occlusion', 'night'),
+                   default=['rain', 'motion_blur', 'occlusion', 'night'],
+                   help='Evaluate only these scenarios; use a fresh output folder for a partial rerun')
     p.add_argument('--weather-site-packages', type=Path,
                    help='Optional existing augmentation environment dependency directory')
     args = p.parse_args()
@@ -311,10 +314,10 @@ def main():
     roi_result = evaluate_roi(repo, out)
     yolo_result = evaluate_yolo(repo, data, cached, out)
     print('CLEAN RESCORING COMPLETE', flush=True)
-    weather_result = None if args.skip_weather else evaluate_weather(repo, data, checkpoint, out)
+    weather_result = None if args.skip_weather else evaluate_weather(repo, data, checkpoint, out, args.weather_scenarios)
     write_summary_csv(out, roi_result, yolo_result, weather_result)
     write_json(out / 'completion.json', dict(state='complete', clean_roi=True, clean_yolo=True,
-                                            weather_scenarios=0 if args.skip_weather else 4))
+                                            weather_scenarios=0 if args.skip_weather else len(args.weather_scenarios)))
     print('ALL COMPLETE', flush=True)
 
 

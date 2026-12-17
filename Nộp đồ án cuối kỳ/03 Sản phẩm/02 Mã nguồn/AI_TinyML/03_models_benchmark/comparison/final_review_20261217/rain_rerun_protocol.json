@@ -1,0 +1,16 @@
+{
+  "checkpoint_epoch": 17,
+  "checkpoint_sha256": "af52fc407abb83c216c5d0548a099c89e1309bcba6ba03a8ac40ae3f694defa8",
+  "confidence": 0.531,
+  "dataset_heldout_files_verified": 1964,
+  "clean_lists_sha256": {
+    "val": "94012c8e946c5b189e97c409b4b09ab9ec0a297b6e03987a59a598ac6977fed6",
+    "test": "14f4dc2b55e0b860b79247b3bec16c5895c9e0f518f95398169cef615578ae3d"
+  },
+  "train_performed": false,
+  "checkpoint_reselected": false,
+  "threshold_retuned": false,
+  "roi_protocol": "recorded argmax predictions from commit 1817477 (FP32 SavedModel; INT8 TFLite via quantize_tensor/lroundf matching ESP32-S3 build_lut())",
+  "yolo_protocol": "cached .pt predictions, rect=False 640 batch1 NMS .7 score floor .001; same metric engine",
+  "caveat": "clean val was used in original checkpoint selection; small class/scene support, external pretrain overlap unverified"
+}

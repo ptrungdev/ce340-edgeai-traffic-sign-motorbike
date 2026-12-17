@@ -1,6 +1,7 @@
 # Kế hoạch công việc còn lại — Phạm Thành Trung (`26410141`)
 
 - **Vai trò:** Huấn luyện và đánh giá mô hình AI (`03_models_benchmark/`).
+- **Đã xử lý 17/12 — phần rà soát hạn 18–19/12:** đối chiếu lại ROI FP32/INT8 và YOLO với artefact nguồn, kiểm tra số lớp/split/ngưỡng, chạy lại rain đúng RGB (full mAP50 **47,28%**, clean **67,03%**). Cập nhật Word/PPT/PDF/biểu đồ và bản mã nguồn nộp; [biên bản và ghi chú gửi Hôn](../03_models_benchmark/comparison/final_review_20261217/README.md) ghi rõ số lịch sử/giới hạn, không thay S8 demo. [Lời nói slide 10 và Q&A](../06_reports_slides/ghi_chu_van_dap_mo_hinh.md) đã chuẩn bị. Diễn tập trực tiếp 21–22/12 và bảo vệ 23/12 vẫn cần bạn tham gia; không đánh dấu đã diễn tập.
 - **Cập nhật phần việc còn lại — 15/12/2026 (ưu tiên hơn các mốc đã qua bên dưới):**
   - **Đến 18/12:** đối chiếu bảng metric ROI FP32/INT8, YOLO 640 và các kịch bản thời tiết với artefact nguồn; ghi rõ split, số mẫu/lớp, metric, ngưỡng và ngày đo. Phân biệt test đầy đủ với test sạch, crop classifier với detector/toàn pipeline, host với kết quả trên ESP32.
   - **Đến 19/12:** gửi Hôn ghi chú chênh lệch hoặc xác nhận không có sai lệch; rà kết luận không tuyên bố đạt mục tiêu khi số liệu không đạt/không đủ lớp. Không chọn lại ngưỡng từ test, không gọi test dùng lại là holdout mới.
@@ -12,7 +13,7 @@
 - **Thời gian thực hiện:** `08/12/2026` → `23/12/2026` (Bảo vệ ngày 23/12/2026).
 - **Trạng thái hiện tại (cập nhật 11/12):**
   - Đã xong `[T6-PR]` (PR #15), `[T8]` (PR #16), **`[T9]-1` + `[T9]-2` clean (PR #21)** và **PR #30 (`Issue #25 B` tập sạch ROI/YOLO + 4 kịch bản thời tiết YOLO v3)**: hoàn tất ROI Classifier 11 lớp (test full `81,89%` / test sạch `71,06%` Top-1), `YOLOv8n VR-TSD 640×640` (test full `73,69%` / test sạch 6 lớp `83,07%` vs full cùng 6 lớp `90,13%`, và 4 weather v3).
-  - **Việc còn lại:** chốt cổng kỹ thuật `12/12` (`[T9]-3`, hỗ trợ bản nhẹ hơn nếu đo bo `[D8]-2` cần; nếu có thời gian chạy lại riêng kịch bản `rain` sau bản vá `BGR→RGB`) và rà cuối bảng số liệu/giới hạn cho Báo cáo & Slide (`[T9]-4`, `14–15/12`).
+  - **Việc còn lại:** chốt cổng kỹ thuật `12/12` (`[T9]-3`, hỗ trợ bản nhẹ hơn nếu đo bo `[D8]-2` cần; đã chạy lại riêng `rain` đúng RGB ngày 17/12) và rà cuối bảng số liệu/giới hạn cho Báo cáo & Slide (`[T9]-4`, `14–15/12`).
 
 ---
 

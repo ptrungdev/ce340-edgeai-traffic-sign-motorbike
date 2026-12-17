@@ -1,0 +1,38 @@
+{
+  "office": [
+    {
+      "file": "06_reports_slides/Báo cáo Đồ án CE340 Nhóm 007.docx",
+      "text_replacements": 2,
+      "weather_images": 1
+    },
+    {
+      "file": "06_reports_slides/Slide Báo cáo Đồ án CE340 Nhóm 007.pptx",
+      "text_replacements": 1,
+      "weather_images": 0
+    }
+  ],
+  "pdf": [
+    {
+      "file": "Nộp đồ án cuối kỳ/01 Quyển/PDF/Báo cáo Đồ án CE340 Nhóm 007.pdf",
+      "pages": 29,
+      "changes": [
+        {
+          "page": 23,
+          "change": "rain 47.28 and RGB rerun note; updated weather figure"
+        }
+      ]
+    },
+    {
+      "file": "Nộp đồ án cuối kỳ/02 Trình bày/Slide/Slide Báo cáo Đồ án CE340 Nhóm 007.pdf",
+      "pages": 16,
+      "changes": [
+        {
+          "page": 9,
+          "change": "explicit VR-TSD CPU provenance instead of generic GPU environment"
+        }
+      ]
+    }
+  ],
+  "pdf_method": "Targeted text/image updates with PyMuPDF; original pagination retained, not a full Office re-export",
+  "note": "No Office/LibreOffice renderer available on this machine; changed PDF pages rendered for visual inspection."
+}

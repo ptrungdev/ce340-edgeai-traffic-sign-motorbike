@@ -1,4 +1,4 @@
-"""Clean-split Option B: frozen-checkpoint rescoring and synthetic weather evaluation.
+"""Issue #25 B: frozen-checkpoint rescoring and synthetic weather evaluation.
 
 Reuse recorded predictions; never tune weights/confidence on clean subsets.
 Fresh in-memory weather images use verified official v3 test sources and boxes.
@@ -214,7 +214,7 @@ def evaluate_yolo(repo, data, cached, out):
     return result
 
 
-def evaluate_weather(repo, data, checkpoint, out):
+def evaluate_weather(repo, data, checkpoint, out, scenarios=('rain', 'motion_blur', 'occlusion', 'night')):
     import torch
     import cv2
     from ultralytics import YOLO
@@ -228,7 +228,7 @@ def evaluate_weather(repo, data, checkpoint, out):
     _require(list(model.names.values()) == EXPECTED_NAMES, 'Checkpoint class order mismatch')
     keep_groups = {Path(r['path']).name: r['scene_group'] for r in clean_rows(repo, 'test', 'image')}
     result = {}
-    for scenario in ('rain', 'motion_blur', 'occlusion', 'night'):
+    for scenario in scenarios:
         # v2 and v3 have different split membership. Generate fresh v3 weather
         # in memory instead of silently evaluating only their intersection.
         records = [(p.name, p, read_yolo_annotation(p, 10)) for p in sorted((data / 'images/test').glob('*'))]
@@ -281,6 +281,9 @@ def main():
     p.add_argument('--assets-root', type=Path, default=Path.cwd())
     p.add_argument('--output', type=Path, default=Path('runs/issue25_clean_weather'))
     p.add_argument('--skip-weather', action='store_true')
+    p.add_argument('--weather-scenarios', nargs='+', choices=('rain', 'motion_blur', 'occlusion', 'night'),
+                   default=['rain', 'motion_blur', 'occlusion', 'night'],
+                   help='Evaluate only these scenarios; use a fresh output folder for a partial rerun')
     p.add_argument('--weather-site-packages', type=Path,
                    help='Optional existing augmentation environment dependency directory')
     args = p.parse_args()
@@ -305,16 +308,16 @@ def main():
                confidence=.531, dataset_heldout_files_verified=len(audit['val_test_sha256']),
                clean_lists_sha256={s: sha(repo / f'01_dataset/audit/issue25/clean_{s}.csv') for s in ('val','test')},
                train_performed=False, checkpoint_reselected=False, threshold_retuned=False,
-               roi_protocol='recorded argmax predictions (FP32 SavedModel; INT8 TFLite via quantize_tensor/lroundf matching ESP32-S3 build_lut())',
+               roi_protocol='recorded argmax predictions from commit 1817477 (FP32 SavedModel; INT8 TFLite via quantize_tensor/lroundf matching ESP32-S3 build_lut())',
                yolo_protocol='cached .pt predictions, rect=False 640 batch1 NMS .7 score floor .001; same metric engine',
                caveat='clean val was used in original checkpoint selection; small class/scene support, external pretrain overlap unverified'))
     roi_result = evaluate_roi(repo, out)
     yolo_result = evaluate_yolo(repo, data, cached, out)
     print('CLEAN RESCORING COMPLETE', flush=True)
-    weather_result = None if args.skip_weather else evaluate_weather(repo, data, checkpoint, out)
+    weather_result = None if args.skip_weather else evaluate_weather(repo, data, checkpoint, out, args.weather_scenarios)
     write_summary_csv(out, roi_result, yolo_result, weather_result)
     write_json(out / 'completion.json', dict(state='complete', clean_roi=True, clean_yolo=True,
-                                            weather_scenarios=0 if args.skip_weather else 4))
+                                            weather_scenarios=0 if args.skip_weather else len(args.weather_scenarios)))
     print('ALL COMPLETE', flush=True)
 
 
